@@ -33,8 +33,6 @@ export function badgeMaker() {
             typeCon.style.display = "block"
             divide1.style.display = "block"
 
-            populateLists()
-
             // document.body.innerHTML = `
             // <h1>${user.username}</h1>
             // <img src="https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256">
@@ -59,19 +57,91 @@ export function badgeMaker() {
     }
 
     async function populateLists() {
+        if (event.target.tagName === "INPUT") {
+            return;
+        }
         const characterSelects = document.querySelectorAll(".badge-character-select")
+        const badgeImages = document.querySelectorAll(".badge-image")
+        const imageHomes = document.querySelectorAll(".image-home")
+        let n = 1
+        let innetText = ""
 
-        fetch (`${baseURL}badge/characters`)
+        let doodleCheck = ""
+
+        badgeImages.forEach(image => {
+            image.removeAttribute("src")
+            image.classList.remove("active")
+            image.removeAttribute("alt")
+        })
+
+        imageHomes.forEach(div => div.style.display = "none")
+
+        characterSelects.forEach(select => {
+            select.innerHTML = ""
+            const option = document.createElement("option")
+            
+            if (n === 1) {
+                innetText = "first"
+            } else if (n === 2) {
+                innetText = "second"
+            } else if (n === 3) {
+                innetText = "third"
+            } else if (n === 4) {
+                innetText = "fourth"
+            } else if (n === 5) {
+                innetText = "fifth"
+            } else if (n === 6) {
+                innetText = "sixth"
+            }
+
+            option.innerText = `--Please select the ${innetText} option--`
+            option.disabled = true
+            option.selected = true
+
+            select.appendChild(option)
+
+            n++
+        })
+        
+        let list = ""
+
+        if (this.dataset.type === "badge-originals") {
+            list = "originals"
+        } else {
+            list = "characters"
+        }
+
+        if (this.dataset.type === "badge-doodles") {
+            doodleCheck = "y"
+        } else {
+            doodleCheck = "n"
+        }
+
+        fetch (`${baseURL}badge/${list}`)
         .then(response => response.json())
         .then(function(response){
             characterSelects.forEach(select => {
                 response.forEach(character => {
-                    const option = document.createElement("option")
 
-                    option.setAttribute("data-id", character.id)
-                    option.innerText = character.name
+                    if (doodleCheck === "y") {
+                        if (character.name.includes("Resplendent")) {
+                            return;
+                        } else {
+                            const option = document.createElement("option")
 
-                    select.appendChild(option)
+                            option.setAttribute("data-id", character.id)
+                            option.innerText = character.name
+
+                            select.appendChild(option)
+                        }
+                    } else {
+                        const option = document.createElement("option")
+
+                        option.setAttribute("data-id", character.id)
+                        option.innerText = character.name
+
+                        select.appendChild(option)
+                    }
                 })
             })
         })
@@ -126,8 +196,6 @@ export function badgeMaker() {
             const imageLink = home.dataset.link
             const image = home.querySelector("img")
 
-            console.log(this.options[this.selectedIndex].dataset.id)
-
             if (dataLink === imageLink) {
                 const parentNode = image.parentNode
 
@@ -180,7 +248,7 @@ export function badgeMaker() {
             })
         }
 
-        checkImages()
+        // checkImages()
     }
 
     function submitNewName() {
@@ -333,17 +401,18 @@ export function badgeMaker() {
     //     });
     // }
 
-    function checkImages() {
-        const badgeImage = document.querySelectorAll(".badge-image")
+    // function checkImages() {
+    //     const badgeImage = document.querySelectorAll(".badge-image")
 
-        badgeImage.forEach(image => {
-            if (image.classList.contains("active")) {
-                image.src = `../images/${badgeSource}/${image.dataset.id}.png`
-            }
-        })
-    }
+    //     badgeImage.forEach(image => {
+    //         if (image.classList.contains("active")) {
+    //             image.src = `../images/${badgeSource}/${image.dataset.id}.png`
+    //         }
+    //     })
+    // }
 
     radioLabel.forEach(radio => radio.addEventListener("click", changeImageType))
+    radioLabel.forEach(radio => radio.addEventListener("click", populateLists))
     nameButton.addEventListener("click", submitNewName)
     badgeClose.addEventListener("click", closePreview)
     previewButton.addEventListener("click", openPreview)
