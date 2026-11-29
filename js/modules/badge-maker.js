@@ -232,14 +232,14 @@ export function badgeMaker() {
             divide4.style.display = "block"
         }
 
-        if (badgeSource === "badge-portraits") {
+        if (badgeSource === "badge-portraits" || badgeSource === "badge-doodles") {
             const imageHome = document.querySelectorAll(".image-home")
 
             imageHome.forEach(image => {
                 image.style.border = "3px solid #f1d17c"
                 image.style.backgroundColor = "#215ff053"
             })
-        } else if (badgeSource === "badge-chibis") {
+        } else if (badgeSource === "badge-chibis" || badgeSource === "badge-originals") {
             const imageHome = document.querySelectorAll(".image-home")
 
             imageHome.forEach(image => {
