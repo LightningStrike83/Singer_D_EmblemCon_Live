@@ -53,7 +53,7 @@
                 <line class="cls-1" y1="21" x2="51.83" y2="21"/>
             </g>
         </svg>
-        <p class="col-span-full m-col-span-1 header-date">TBA 2027</p>
+        <p class="col-span-full m-col-span-1 header-date">May 6th - 9th 2027</p>
         <div class="m-col-span-1 sm-icons-header">
             <p class="follow-text bolder">Follow Us:</p>
             <div class="sm-icons-con">
@@ -142,8 +142,8 @@
                 <p class="badge-title">Step 1/5: Username and Avatar</p>
                 <p>Connect your Discord to have your username and avatar appear on your badge!</p>
 
-                <!-- <a id="badge-button" href="https://discord.com/oauth2/authorize?client_id=1489101502164504750&response_type=token&redirect_uri=http%3A%2F%2F127.0.0.1%3A5501%2Fbadge-maker.html&scope=identify">Connect Your Discord Account</a> -->
-                <a id="badge-button" href="https://discord.com/oauth2/authorize?client_id=1489101502164504750&response_type=token&redirect_uri=https://emblemcon.com/badge-maker.html&scope=identify">Connect Your Discord Account</a>
+                <a id="badge-button" href="https://discord.com/oauth2/authorize?client_id=1489101502164504750&response_type=token&redirect_uri=http%3A%2F%2F127.0.0.1%3A5501%2Fbadge-maker.html&scope=identify">Connect Your Discord Account</a>
+                <!-- <a id="badge-button" href="https://discord.com/oauth2/authorize?client_id=1489101502164504750&response_type=token&redirect_uri=https://emblemcon.com/badge-maker.html&scope=identify">Connect Your Discord Account</a> -->
             </div>
 
             <div id="divide-1" class="col-span-full badge-divider"></div>
@@ -153,6 +153,19 @@
                 <p>Select the type of character image you'd like to appear on your badge</p>
 
                 <div id="image-type-con">
+
+                    <div id="original-portrait-info">
+                        <label data-type="badge-originals" class="radio-label"><input name="image-type" type='radio' value='Original' />OG Portraits</label>
+                        <div class="example-div">
+                            <p>Example</p>
+                            <div class="example-con">
+                                <img class="headshot-example" src="images/badge-originals/791.png" alt="Original Oscar Portrait Image Example">
+                                <img class="headshot-example" src="images/badge-originals/435.png" alt="Original Clair Portrait Image Example">
+                                <img class="headshot-example" src="images/badge-originals/1284.png" alt="Original Lyon Portrait  Image Example">
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="chibi-info">
                         <label data-type="badge-chibis" class="radio-label"><input name="image-type" type='radio' value='Chibi' />Chibi</label>
                         <div class="example-div">
@@ -174,6 +187,18 @@
                                 <img class="headshot-example" src="images/badge-portraits/478.png" alt="Oscar Chibi Image Example">
                                 <img class="headshot-example" src="images/badge-portraits/979.png" alt="Clair Chibi Image Example">
                                 <img class="headshot-example" src="images/badge-portraits/1082.png" alt="Valentine's Lyon and Eirika Chibi Image Example">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="doodle-info">
+                        <label data-type="badge-doodles" class="radio-label"><input name="image-type" type='radio' value='Doodle' />Sharena's Doodles</label>
+                        <div class="example-div">
+                            <p>Example</p>
+                            <div class="example-con">
+                                <img class="headshot-example" src="images/badge-doodles/478.png" alt="Oscar Doodle Image Example">
+                                <img class="headshot-example" src="images/badge-doodles/168.png" alt="Clair Doodle Image Example">
+                                <img class="headshot-example" src="images/badge-doodles/1082.png" alt="Lyon and Eirika Doodle  Image Example">
                             </div>
                         </div>
                     </div>
@@ -377,7 +402,7 @@
                     <img id="badge-top" crossorigin="anonymous" src="images/website_assets/top.png" alt="Top of badge">
                     <div id="badge-assets">
                         <img id="badge-image" crossorigin="anonymous" src="images/website_assets/updated-logo-2026-date_badge.png" alt="The logo for EmblemCon on the badge">
-                        <!-- <p id="badge-date">May 7th - 10th 2026</p> -->
+                        <p id="badge-date">May 6th - 9th 2027</p>
                         <div id="badge-mascot-con">
                             <img id="mascot-shadow" src="images/website_assets/transparent_mascot_copy_shadow.png" alt="Shadow for the badge">
                             <img id="badge-mascot" crossorigin="anonymous" src="images/website_assets/transparent_mascot_copy.png" alt="The mascot of EmblemCon on the badge">
